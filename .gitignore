@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+.venv/
+env/
+.env/
+
+# App-specific (Databases and Secrets)
+*.db
+*.sqlite3
+.env
+secret.toml
+secrets.toml
+
+# Streamlit/VSCode specific
+.streamlit/secrets.toml
+.vscode/
+
+# OS specific files
+.DS_Store
+Thumbs.db

@@ -28,8 +28,10 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 html, body, [class*="css"] { font-family: 'Inter', sans-serif !important; }
 .card { background: linear-gradient(135deg, rgba(26,26,46,0.95), rgba(22,33,62,0.9));
-    border: 1px solid rgba(124,58,237,0.18); border-radius: 14px; padding: 20px 24px;
-    margin-bottom: 14px; }
+    border: 1px solid rgba(124, 58, 237, 0.2); border-radius: 16px; padding: 22px 24px;
+    margin-bottom: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3); border-color: rgba(124, 58, 237, 0.5); }
 .card-title { font-size:0.78rem; font-weight:600; letter-spacing:0.08em;
     text-transform:uppercase; color:#64748B; margin-bottom:6px; }
 .card-value { font-size:2rem; font-weight:700; color:#E2E8F0; }
@@ -66,14 +68,14 @@ productivity = weighted_productivity_score(tasks_today)
 study_week = pd.DataFrame()
 if not study_df.empty:
     study_df["session_date"] = pd.to_datetime(study_df["session_date"])
-    study_week = study_df[study_df["session_date"] >= str(week_start)]
+    study_week = study_df[study_df["session_date"] >= pd.to_datetime(week_start)]
 study_hours_week = round(study_week["duration"].sum() / 60, 1) if not study_week.empty else 0.0
 
 # Trades this week
 trades_week = pd.DataFrame()
 if not trades_df.empty:
     trades_df["trade_date"] = pd.to_datetime(trades_df["trade_date"])
-    trades_week = trades_df[trades_df["trade_date"] >= str(week_start)]
+    trades_week = trades_df[trades_df["trade_date"] >= pd.to_datetime(week_start)]
 wr = win_rate(trades_week) if not trades_week.empty else 0.0
 weekly_pnl = round(trades_week["pnl"].sum(), 2) if not trades_week.empty else 0.0
 
@@ -81,7 +83,7 @@ weekly_pnl = round(trades_week["pnl"].sum(), 2) if not trades_week.empty else 0.
 workouts_week = pd.DataFrame()
 if not workouts_df.empty:
     workouts_df["workout_date"] = pd.to_datetime(workouts_df["workout_date"])
-    workouts_week = workouts_df[workouts_df["workout_date"] >= str(week_start)]
+    workouts_week = workouts_df[workouts_df["workout_date"] >= pd.to_datetime(week_start)]
 workouts_count = len(workouts_week)
 
 # Streaks

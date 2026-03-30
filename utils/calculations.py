@@ -201,7 +201,7 @@ def generate_insights(tasks_df, study_df, trades_df, workouts_df) -> list[str]:
 
     # Study check
     if not study_df.empty:
-        week_hours = study_df[study_df["session_date"] >= str(week_start)]["duration"].sum() / 60
+        week_hours = study_df[study_df["session_date"] >= pd.to_datetime(week_start)]["duration"].sum() / 60
         if week_hours < 3:
             insights.append("📚 Less than 3 study hours this week. Time to open the books!")
         elif week_hours >= 8:
@@ -209,7 +209,7 @@ def generate_insights(tasks_df, study_df, trades_df, workouts_df) -> list[str]:
 
     # Trading check
     if not trades_df.empty:
-        week_trades = trades_df[trades_df["trade_date"] >= str(week_start)]
+        week_trades = trades_df[trades_df["trade_date"] >= pd.to_datetime(week_start)]
         wr = win_rate(week_trades)
         if wr < 40 and len(week_trades) >= 3:
             insights.append("📉 Win rate below 40% this week. Review your setups before the next trade.")
@@ -218,7 +218,7 @@ def generate_insights(tasks_df, study_df, trades_df, workouts_df) -> list[str]:
 
     # Fitness check
     if not workouts_df.empty:
-        week_workouts = workouts_df[workouts_df["workout_date"] >= str(week_start)]
+        week_workouts = workouts_df[workouts_df["workout_date"] >= pd.to_datetime(week_start)]
         jog_days = (week_workouts["jogging_mins"] > 0).sum()
         if jog_days < 2:
             insights.append("🏃 You've jogged less than 2x this week. Aim for at least 2 jog sessions!")

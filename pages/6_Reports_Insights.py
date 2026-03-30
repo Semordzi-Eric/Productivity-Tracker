@@ -30,8 +30,22 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif !important; }
     border: 1px solid rgba(124,58,237,0.18); border-radius: 14px; padding: 20px 24px; margin-bottom: 14px; }
 .section-header { font-size:1.25rem; font-weight:700; color:#E2E8F0;
     padding-bottom:6px; border-bottom:2px solid rgba(124,58,237,0.35); margin-bottom:18px; }
-.stButton > button { background:linear-gradient(135deg,#7C3AED,#06B6D4); color:white;
-    border:none; border-radius:8px; font-weight:600; }
+.stButton > button {
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
+    color: white;
+    border: none !important;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124,58,237,0.5);
+}
+.stButton > button:active {
+    transform: translateY(1px);
+}
 .insight { background:rgba(124,58,237,0.12); border-left:3px solid #7C3AED;
     border-radius:0 8px 8px 0; padding:10px 14px; margin-bottom:8px; font-size:0.9rem; color:#CBD5E1; }
 .rec-card { background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25);
@@ -188,7 +202,7 @@ else:
     st.markdown("**🔴 Areas Needing Attention**")
     for w in weak_areas:
         st.markdown(f'<div class="warn-card">{w}</div>', unsafe_allow_html=True)
-    st.markdown("<br>**💡 Recommendations**")
+    st.markdown("<br>**💡 Recommendations**", unsafe_allow_html=True)
     for r in recommendations:
         st.markdown(f'<div class="rec-card">{r}</div>', unsafe_allow_html=True)
 

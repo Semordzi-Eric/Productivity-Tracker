@@ -29,8 +29,22 @@ st.markdown("""
 html, body, [class*="css"] { font-family: 'Inter', sans-serif !important; }
 .section-header { font-size:1.25rem; font-weight:700; color:#E2E8F0;
     padding-bottom:6px; border-bottom:2px solid rgba(124,58,237,0.35); margin-bottom:18px; }
-.stButton > button { background:linear-gradient(135deg,#7C3AED,#06B6D4); color:white;
-    border:none; border-radius:8px; font-weight:600; }
+.stButton > button {
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
+    color: white;
+    border: none !important;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124,58,237,0.5);
+}
+.stButton > button:active {
+    transform: translateY(1px);
+}
 .stProgress > div > div > div > div { background:linear-gradient(90deg,#7C3AED,#06B6D4); border-radius:99px; }
 [data-testid="stMetricValue"] { font-size:1.6rem !important; font-weight:700 !important; color:#7C3AED !important; }
 .prompt-banner { border-radius:10px; padding:10px 16px; margin-bottom:14px; font-size:0.9rem; }

@@ -53,21 +53,37 @@ section[data-testid="stSidebar"] .st-emotion-cache-1cypcdb { background: transpa
 .stButton > button {
     background: linear-gradient(135deg, #7C3AED, #06B6D4);
     color: white;
-    border: none;
-    border-radius: 8px;
+    border: none !important;
+    border-radius: 10px;
     font-weight: 600;
-    transition: opacity 0.2s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
-.stButton > button:hover { opacity: 0.88; box-shadow: 0 0 16px rgba(124,58,237,0.45); }
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124,58,237,0.5);
+}
+.stButton > button:active {
+    transform: translateY(1px);
+}
+
 
 /* Cards */
 .card {
     background: linear-gradient(135deg, rgba(26,26,46,0.95), rgba(22,33,62,0.9));
-    border: 1px solid rgba(124, 58, 237, 0.18);
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin-bottom: 14px;
-    backdrop-filter: blur(8px);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    border-color: rgba(124, 58, 237, 0.5);
 }
 .card-title {
     font-size: 0.78rem;

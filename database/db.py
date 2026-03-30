@@ -205,21 +205,31 @@ def delete_trade(tid: int):
         conn.execute("DELETE FROM trades WHERE id = ?", (tid,))
 
 
-# ── Workouts ──────────────────────────────────────────────────────────────────
-
 def add_workout(workout_date, skipping_mins, dumbbell_sets, pushups,
                 jogging_km, jogging_mins, calories_burned, intensity_score, notes=""):
     with get_connection() as conn:
-        # Use INSERT OR REPLACE to allow one log per day
-        conn.execute(
-            "INSERT OR REPLACE INTO workouts "
-            "(workout_date, skipping_mins, dumbbell_sets, pushups, jogging_km, "
-            "jogging_mins, calories_burned, intensity_score, notes) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (str(workout_date), int(skipping_mins), int(dumbbell_sets), int(pushups),
-             float(jogging_km), int(jogging_mins), float(calories_burned),
-             float(intensity_score), notes)
-        )
+        # Explicit check to allow one log per day since UNIQUE constraint is missing
+        row = conn.execute("SELECT id FROM workouts WHERE workout_date = ?", (str(workout_date),)).fetchone()
+        
+        if row:
+            conn.execute(
+                "UPDATE workouts SET skipping_mins=?, dumbbell_sets=?, pushups=?, "
+                "jogging_km=?, jogging_mins=?, calories_burned=?, intensity_score=?, notes=? "
+                "WHERE id=?",
+                (int(skipping_mins), int(dumbbell_sets), int(pushups),
+                 float(jogging_km), int(jogging_mins), float(calories_burned),
+                 float(intensity_score), notes, row["id"])
+            )
+        else:
+            conn.execute(
+                "INSERT INTO workouts "
+                "(workout_date, skipping_mins, dumbbell_sets, pushups, jogging_km, "
+                "jogging_mins, calories_burned, intensity_score, notes) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (str(workout_date), int(skipping_mins), int(dumbbell_sets), int(pushups),
+                 float(jogging_km), int(jogging_mins), float(calories_burned),
+                 float(intensity_score), notes)
+            )
 
 
 def get_all_workouts() -> pd.DataFrame:

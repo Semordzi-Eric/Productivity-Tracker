@@ -49,8 +49,22 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif !important; }
     text-align:center; color:#7C3AED; letter-spacing:0.05em; }
 .timer-label { font-size:0.85rem; text-align:center; color:#64748B; text-transform:uppercase;
     letter-spacing:0.1em; margin-bottom:4px; }
-.stButton > button { background:linear-gradient(135deg,#7C3AED,#06B6D4); color:white;
-    border:none; border-radius:8px; font-weight:600; }
+.stButton > button {
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
+    color: white;
+    border: none !important;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124,58,237,0.5);
+}
+.stButton > button:active {
+    transform: translateY(1px);
+}
 .stButton > button:hover { opacity:0.88; }
 #MainMenu, footer { visibility: hidden; }
 </style>
